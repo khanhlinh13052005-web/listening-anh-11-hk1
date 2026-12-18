@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Nghe Tiếng Anh 11 (Unit 1 – Unit 5) - Audio SGK</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --warn-bg: #fef9c3;
+      --warn-border: #facc15;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; }
+    .brand p { font-size: 0.88rem; opacity: 0.9; }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .st-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 0.86rem;
+      width: 150px;
+    }
+    .st-input::placeholder { color: rgba(255,255,255,0.75); }
+    .progress-pill {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Level 1: Unit Tabs */
+    .unit-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .unit-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 0 16px;
+      overflow-x: auto;
+    }
+    .unit-tab {
+      padding: 13px 16px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .unit-tab:hover { color: var(--primary); }
+    .unit-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+    .unit-header { margin-bottom: 16px; }
+    .unit-header h2 { font-size: 1.3rem; color: var(--primary-dark); }
+
+    /* Level 2: Sub-tabs */
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .done-badge {
+      background: var(--success);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Vocab Flashcards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .v-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .v-word { font-size: 1.18rem; font-weight: 800; color: var(--primary); }
+    .v-pos { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .v-ipa { font-size: 0.9rem; color: #0369a1; margin-top: 2px; }
+    .v-meaning { font-weight: 700; font-size: 0.94rem; }
+    .v-speak {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v-speak:hover { background: var(--primary); color: #fff; }
+    .v-colloc {
+      background: #eff6ff;
+      border-left: 3.5px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .v-ex {
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .v-ex-vi { color: var(--muted); font-size: 0.81rem; margin-top: 2px; }
+
+    /* Sticky Audio Player */
+    .sticky-player {
+      position: sticky;
+      top: 52px;
+      z-index: 80;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
+    }
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .player-title { font-weight: 700; color: var(--primary-dark); font-size: 0.98rem; }
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    audio {
+      width: 100%;
+      height: 40px;
+      outline: none;
+    }
+    .audio-ok {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .audio-err {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #854d0e;
+    }
+    .manual-pick-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .transcript-box {
+      display: none;
+      margin-top: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+    .transcript-box.show { display: block; }
+    .transcript-box p { margin-bottom: 8px; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-success { background: var(--success); color: #fff; padding: 11px 26px; font-size: 0.96rem; }
+    .btn-success:hover { background: #15803d; }
+    .speed-sel {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .task-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .task-inst { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+    .q-item.correct { background: var(--success-bg); border-color: var(--success); }
+    .q-item.incorrect { background: var(--error-bg); border-color: var(--error); }
+    .q-text { font-weight: 600; font-size: 0.94rem; margin-bottom: 9px; }
+    .tf-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mc-col { display: flex; flex-direction: column; gap: 7px; }
+    label.opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    label.opt:hover { border-color: var(--primary); }
+
+    .gap-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      line-height: 2.1;
+      font-size: 0.96rem;
+    }
+    .gap-input {
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #fff;
+      padding: 2px 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      width: 150px;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+    .gap-input:focus { outline: none; background: var(--primary-light); }
+    .gap-input.correct { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+    .gap-input.incorrect { border-color: var(--error); background: var(--error-bg); color: #7f1d1d; }
+    .inline-ans { font-size: 0.84rem; font-weight: 700; margin-left: 4px; }
+
+    .feedback {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { color: #14532d; }
+    .feedback.bad { color: #991b1b; }
+
+    .result-banner {
+      display: none;
+      margin-top: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .result-banner.show { display: block; }
+    .res-score { font-size: 1.9rem; font-weight: 800; color: #4ade80; margin: 4px 0; }
+
+    @media (max-width: 900px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .vocab-grid { grid-template-columns: 1fr; }
+      .st-input { width: 100%; }
+      .gap-input { width: 125px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎧 LUYỆN NGHE TIẾNG ANH 11 (UNIT 1 – UNIT 5)</h1>
+        <p>Audio SGK chuẩn (tự động dò đường dẫn) • Từ vựng & IPA • Lưu tiến độ</p>
+      </div>
+      <div class="header-right">
+        <input type="text" id="studentName" class="st-input" placeholder="Họ và tên..." oninput="saveProfile()" />
+        <input type="text" id="studentClass" class="st-input" style="width:100px;" placeholder="Lớp..." oninput="saveProfile()" />
+        <div class="progress-pill" id="progressPill">Đã làm: 0 / 10 bài</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEVEL 1: UNIT TABS -->
+  <nav class="unit-nav">
+    <div class="unit-nav-inner" id="unitNav"></div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="unit-header">
+      <h2 id="unitTitle"></h2>
+    </div>
+
+    <!-- LEVEL 2: SUB-TABS -->
+    <div class="sub-nav" id="subNav"></div>
+
+    <!-- DYNAMIC CONTENT AREA -->
+    <div id="contentArea"></div>
+  </main>
+
+<script>
+  const UNITS = [{"id": "u1", "label": "Unit 1", "topic": "A Long and Healthy Life", "vocab": [{"word": "work out", "pos": "(phr v)", "ipa": "/wɜːk aʊt/", "meaning": "tập thể dục, rèn luyện thân thể", "colloc": "work out regularly (tập thể dục đều đặn) • workout (n): buổi tập", "exEn": "Have you started <strong>working out</strong> again?", "exVi": "Cậu đã bắt đầu tập thể dục trở lại rồi à?"}, {"word": "balanced diet", "pos": "(n phr)", "ipa": "/ˈbæl.ənst ˈdaɪ.ət/", "meaning": "chế độ ăn uống cân bằng", "colloc": "eat/have a balanced diet (ăn uống cân bằng)", "exEn": "Taking regular exercise and eating a <strong>balanced diet</strong> are the key to a long life.", "exVi": "Tập thể dục đều đặn và ăn uống cân bằng là chìa khóa cho cuộc sống trường thọ."}, {"word": "full of energy", "pos": "(adj phr)", "ipa": "/fʊl əv ˈen.ə.dʒi/", "meaning": "tràn đầy năng lượng", "colloc": "energetic (adj): năng động • boost energy (tăng năng lượng)", "exEn": "He has just had his 90th birthday, but he's still <strong>full of energy</strong>.", "exVi": "Ông ấy vừa đón sinh nhật lần thứ 90, nhưng vẫn tràn đầy năng lượng."}, {"word": "cut down on", "pos": "(phr v)", "ipa": "/kʌt daʊn ɒn/", "meaning": "cắt giảm", "colloc": "cut down on sugar/fast food (cắt giảm đường/đồ ăn nhanh)", "exEn": "You should <strong>cut down on</strong> sugary desserts and drinks.", "exVi": "Bạn nên cắt giảm các món tráng miệng và đồ uống nhiều đường."}, {"word": "concentrate", "pos": "(v)", "ipa": "/ˈkɒn.sən.treɪt/", "meaning": "tập trung", "colloc": "concentrate on sth (tập trung vào...) • concentration (n)", "exEn": "Green vegetables can improve brain health and help teens <strong>concentrate</strong> better.", "exVi": "Rau xanh có thể cải thiện sức khỏe não bộ và giúp thanh thiếu niên tập trung tốt hơn."}, {"word": "nutrient", "pos": "(n)", "ipa": "/ˈnjuː.tri.ənt/", "meaning": "chất dinh dưỡng", "colloc": "essential nutrients (dưỡng chất thiết yếu) • nutritious (adj): bổ dưỡng", "exEn": "A balanced diet supplies all the <strong>nutrients</strong> you need.", "exVi": "Một chế độ ăn cân bằng cung cấp tất cả các chất dinh dưỡng bạn cần."}], "audios": [{"id": "u1_1", "title": "Audio 1: A Healthy Lifestyle (Mark & Nam)", "transcript": ["<strong>Mark:</strong> Hi, Nam!", "<strong>Nam:</strong> Hi, Mark! Long time no see. How are you?", "<strong>Mark:</strong> I'm fine, thanks, but you look so fit and healthy! Have you started working out again?", "<strong>Nam:</strong> Yes, I have. I've also stopped eating fast food and given up bad habits, such as staying up late.", "<strong>Mark:</strong> I can't believe it! I thought you can't live without burgers and chips!", "<strong>Nam:</strong> I know. I ate a lot of fast food, but now I prefer fresh fruits and vegetables.", "<strong>Mark:</strong> So what happened?", "<strong>Nam:</strong> Well, it was my grandfather. I visited him during my last summer holiday and have learnt a lot of important life lessons from him.", "<strong>Mark:</strong> Really?", "<strong>Nam:</strong> Yes. He's a wonderful person. He has just had his 90th birthday, but he's still full of energy!", "<strong>Mark:</strong> Amazing! How does he stay so active?", "<strong>Nam:</strong> Well, he does exercise every morning, goes to bed early, and eats a lot of vegetables. We spent a lot of time together cooking, working in his garden, and walking in the parks. I've learnt from him that taking regular exercise and eating a balanced diet are the key to a long and healthy life."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the conversation between Mark and Nam. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Nam has started working out again and stopped eating fast food.", "ans": "T", "exp": "Đúng: 'Yes, I have. I've also stopped eating fast food...'"}, {"q": "2. Mark is not surprised that Nam gave up burgers and chips.", "ans": "F", "exp": "Sai: Mark rất ngạc nhiên ('I can't believe it! I thought you can't live without burgers and chips!')."}, {"q": "3. Nam's grandfather recently celebrated his 90th birthday.", "ans": "T", "exp": "Đúng: 'He has just had his 90th birthday, but he's still full of energy!'"}, {"q": "4. Nam visited his grandfather during his last winter holiday.", "ans": "F", "exp": "Sai: Nam thăm ông vào kỳ nghỉ hè năm ngoái ('during my last summer holiday')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "Nam has given up bad habits like staying up {0} and now prefers fresh {1} and vegetables. His 90-year-old grandfather stays active by doing exercise every morning, going to bed {2}, and eating lots of vegetables. Nam learnt that taking regular exercise and eating a {3} are the key to a long and healthy life.", "blanks": [{"valid": ["late"], "label": "late"}, {"valid": ["fruits", "fruit"], "label": "fruits"}, {"valid": ["early"], "label": "early"}, {"valid": ["balanced diet"], "label": "balanced diet"}]}]}, {"id": "u1_2", "title": "Audio 2: Healthy Eating for Teenagers (TV Show)", "transcript": ["<strong>TV host:</strong> Good evening! This is Oliver and this is 'Teen Life', where we answer questions from young people. This week we have received a lot of health questions, so today we have Katherine Jones, a food expert, to talk about healthy eating for teenagers and how food can affect their health. Welcome and thank you for joining us, Katherine.", "<strong>Katherine Jones:</strong> Good evening, and thank you for inviting me. Well, when people want to improve their health and fitness, they often think of expensive health products and fitness programmes. But in fact, we can solve many of our health problems if we just eat healthily. For example, a lot of teenagers suffer from acne pimples or other skin issues, and often look for expensive skincare products. This is not necessary because they can simply change their diets for better skin. Food with a lot of sugar is not very good for your skin, so you should cut down on sugary desserts and drinks. By contrast, brown rice, yoghurt, watermelons, and green vegetables are great for healthy skin. Moreover, green vegetables can improve brain health and memory, and help teens concentrate better. Teenagers are still growing so they also need food for building strong bones and muscles. Research shows that eggs, fish, butter, carrots and sweet potatoes can help make them taller and stronger. Although food can't replace exercise, eating a balanced diet, supplying all the nutrients you need, will definitely help improve your muscle strength.", "<strong>TV host:</strong> I guess 'you are what you eat' after all. Thank you, Katherine."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the TV show 'Teen Life' and choose the best answer (A, B, C, or D).", "items": [{"q": "1. Who is Katherine Jones?", "opts": ["A. A fitness trainer", "B. A food expert", "C. A skincare doctor", "D. A school teacher"], "ans": 1, "exp": "Đáp án B: 'today we have Katherine Jones, a food expert'."}, {"q": "2. According to Katherine, what should teenagers cut down on for better skin?", "opts": ["A. Brown rice and yoghurt", "B. Carrots and sweet potatoes", "C. Sugary desserts and drinks", "D. Fish and eggs"], "ans": 2, "exp": "Đáp án C: 'so you should cut down on sugary desserts and drinks'."}, {"q": "3. Besides healthy skin, what can green vegetables improve?", "opts": ["A. Height and weight", "B. Brain health and memory", "C. Eyesight", "D. Sleep quality"], "ans": 1, "exp": "Đáp án B: 'green vegetables can improve brain health and memory, and help teens concentrate better'."}, {"q": "4. What does Katherine say about food and exercise?", "opts": ["A. Food can completely replace exercise.", "B. Exercise is not necessary for teens.", "C. Food cannot replace exercise, but a balanced diet improves muscle strength.", "D. Expensive fitness programmes are the best."], "ans": 2, "exp": "Đáp án C: 'Although food can't replace exercise, eating a balanced diet... will definitely help improve your muscle strength.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Instead of buying expensive {0} products for acne pimples, teens can simply change their diets. Foods like {1}, yoghurt, watermelons, and green vegetables are great for the skin. To build strong {2} and muscles, research shows that eggs, fish, butter, carrots, and {3} can help teens grow taller and stronger.", "blanks": [{"valid": ["skincare", "skin care"], "label": "skincare"}, {"valid": ["brown rice"], "label": "brown rice"}, {"valid": ["bones"], "label": "bones"}, {"valid": ["sweet potatoes"], "label": "sweet potatoes"}]}]}]}, {"id": "u2", "label": "Unit 2", "topic": "The Generation Gap", "vocab": [{"word": "generation gap", "pos": "(n phr)", "ipa": "/ˌdʒen.əˈreɪ.ʃən ɡæp/", "meaning": "khoảng cách thế hệ", "colloc": "bridge/narrow the generation gap (thu hẹp khoảng cách thế hệ)", "exEn": "The <strong>generation gap</strong> is the difference in beliefs and behaviours between young and older people.", "exVi": "Khoảng cách thế hệ là sự khác biệt về niềm tin và hành vi giữa người trẻ và người lớn tuổi."}, {"word": "nuclear family", "pos": "(n phr)", "ipa": "/ˌnjuː.kli.ə ˈfæm.əl.i/", "meaning": "gia đình hạt nhân (chỉ gồm bố mẹ và con cái)", "colloc": "live in a nuclear family (sống trong gia đình hạt nhân)", "exEn": "I live in a <strong>nuclear family</strong> with my parents and brother.", "exVi": "Em sống trong một gia đình hạt nhân cùng bố mẹ và anh trai."}, {"word": "extended family", "pos": "(n phr)", "ipa": "/ɪkˌsten.dɪd ˈfæm.əl.i/", "meaning": "gia đình đa thế hệ (gồm ông bà, cô chú...)", "colloc": "live with an extended family (sống cùng đại gia đình)", "exEn": "I live with my <strong>extended family</strong>, so I have to accept generational differences.", "exVi": "Em sống với đại gia đình nên phải học cách chấp nhận sự khác biệt giữa các thế hệ."}, {"word": "follow in one's footsteps", "pos": "(idiom)", "ipa": "/ˈfɒl.əʊ ɪn wʌnz ˈfʊt.steps/", "meaning": "nối nghiệp, đi theo con đường của ai", "colloc": "force sb to follow in their footsteps (ép ai nối nghiệp)", "exEn": "My parents never force us to <strong>follow in their footsteps</strong>.", "exVi": "Bố mẹ em không bao giờ ép chúng em phải đi theo con đường của họ."}, {"word": "come into conflict", "pos": "(v phr)", "ipa": "/kʌm ˈɪn.tuː ˈkɒn.flɪkt/", "meaning": "xảy ra mâu thuẫn, xung đột", "colloc": "come into conflict with sb (xung đột với ai)", "exEn": "Do you often <strong>come into conflict</strong> with your parents?", "exVi": "Cậu có hay xảy ra mâu thuẫn với bố mẹ không?"}, {"word": "eyesight", "pos": "(n)", "ipa": "/ˈaɪ.saɪt/", "meaning": "thị lực", "colloc": "worry about one's eyesight (lo lắng về thị lực) • poor/good eyesight", "exEn": "Perhaps they worry about your <strong>eyesight</strong> when you use your laptop too much.", "exVi": "Có lẽ họ lo lắng cho thị lực của cậu khi cậu dùng máy tính quá nhiều."}], "audios": [{"id": "u2_1", "title": "Audio 1: Class Discussion on Generation Gap", "transcript": ["<strong>Ms Hoa:</strong> Good morning, class. Today, we'll talk about the generation gap. So, what is the generation gap?", "<strong>Mark:</strong> Well, I think it's the difference in beliefs and behaviours between young and older people.", "<strong>Ms Hoa:</strong> You're right, Mark. So, is there a generation gap in your family?", "<strong>Mark:</strong> Not really, Ms Hoa. I live in a nuclear family with my parents and brother. We understand each other quite well though we still argue over small things.", "<strong>Ms Hoa:</strong> Right. We can't avoid daily arguments. What about you, Mai?", "<strong>Mai:</strong> Well, I live with my extended family, and I have to learn to accept the differences between the generations.", "<strong>Ms Hoa:</strong> That's a good point. Can you give us an example?", "<strong>Mai:</strong> Well, my grandparents hold traditional views about male jobs and gender roles. For example, my grandfather wants my brother to be an engineer, but my brother hopes to become a musician. And my grandmother thinks women have to do all the housework.", "<strong>Ms Hoa:</strong> How about your parents? Do they share your grandparents' views?", "<strong>Mai:</strong> No, they don't. They think that we should follow our dreams. They give us advice, but never force us to follow in their footsteps.", "<strong>Ms Hoa:</strong> Thank you, Mai, for sharing your experiences. You must respect your parents and grandparents, but you should also express your opinion. Now let's continue our discussion with..."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the class discussion and decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Mark lives in a nuclear family and never argues with his parents.", "ans": "F", "exp": "Sai: Họ vẫn tranh luận về những chuyện nhỏ ('though we still argue over small things')."}, {"q": "2. Mai lives with her extended family, including her grandparents.", "ans": "T", "exp": "Đúng: 'I live with my extended family...'."}, {"q": "3. Mai's brother wants to become an engineer just like his grandfather wishes.", "ans": "F", "exp": "Sai: Ông muốn anh ấy làm kỹ sư, nhưng anh ấy muốn làm nhạc sĩ ('hopes to become a musician')."}, {"q": "4. Mai's parents encourage their children to follow their dreams.", "ans": "T", "exp": "Đúng: 'They think that we should follow our dreams.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the notes with NO MORE THAN TWO WORDS.", "text": "According to Mark, the generation gap is the difference in beliefs and {0} between young and older people. Mai's grandparents hold {1} views about male jobs and {2} roles; her grandmother thinks women must do all the {3}.", "blanks": [{"valid": ["behaviours", "behaviors"], "label": "behaviours"}, {"valid": ["traditional"], "label": "traditional"}, {"valid": ["gender"], "label": "gender"}, {"valid": ["housework"], "label": "housework"}]}]}, {"id": "u2_2", "title": "Audio 2: Conflicts with Parents (Kevin & Mai)", "transcript": ["<strong>Kevin:</strong> You look upset, Mai. What's the matter?", "<strong>Mai:</strong> Well, it's my mum. She keeps complaining about my appearance.", "<strong>Kevin:</strong> Oh, I'm sorry to hear that.", "<strong>Mai:</strong> Yeah, she doesn't like my choice in clothes and hairstyle.", "<strong>Kevin:</strong> I see. So what's wrong with your clothes and hair?", "<strong>Mai:</strong> Nothing wrong. But my mum doesn't allow me to wear tight jeans to school. I'm not allowed to colour my hair either. She said she never wore tight clothes or coloured her hair when she was at school.", "<strong>Kevin:</strong> Well, I think she's right. We have to wear uniforms to school, remember? And school rules don't allow coloured hair.", "<strong>Mai:</strong> Yeah, I know. But I just want to look different on special occasions.", "<strong>Kevin:</strong> Then you should tell your mum about it. I think she'll understand.", "<strong>Mai:</strong> Maybe you're right. What about you, Kevin? Do you come into conflict with your parents?", "<strong>Kevin:</strong> Not really. But they try to limit the time I spend on my smartphone and laptop. They don't really understand that I mainly use them for my homework, not to play games or post on social media.", "<strong>Mai:</strong> Perhaps they worry about your eyesight.", "<strong>Kevin:</strong> Yes, maybe that's why they take away my phone and laptop at 10 p.m. Sometimes I don't even have time to complete my homework.", "<strong>Mai:</strong> Why don't you try to write down your homework assignments on paper first, then you can type them quickly on your laptop?", "<strong>Kevin:</strong> That's a good idea. I'll try to do that next time."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to Kevin and Mai talking about their parents and choose the correct answer.", "items": [{"q": "1. Why does Mai look upset?", "opts": ["A. She failed an exam.", "B. Her mum keeps complaining about her appearance.", "C. She lost her school uniform.", "D. Her mum took away her phone."], "ans": 1, "exp": "Đáp án B: 'She keeps complaining about my appearance.'"}, {"q": "2. What does Kevin think about Mai's mum's rules?", "opts": ["A. He thinks she is too strict.", "B. He agrees with her because of school rules.", "C. He thinks Mai should ignore her.", "D. He doesn't care."], "ans": 1, "exp": "Đáp án B: 'I think she's right. We have to wear uniforms to school... And school rules don't allow coloured hair.'"}, {"q": "3. What do Kevin's parents do at 10 p.m.?", "opts": ["A. Help him with homework", "B. Tell him to play games", "C. Take away his phone and laptop", "D. Turn off the Wi-Fi"], "ans": 2, "exp": "Đáp án C: 'they take away my phone and laptop at 10 p.m.'"}, {"q": "4. What is Mai's suggestion for Kevin?", "opts": ["A. Do homework in the morning", "B. Ask his parents for more time", "C. Write assignments on paper first, then type them on his laptop", "D. Stop using his smartphone completely"], "ans": 2, "exp": "Đáp án C: 'write down your homework assignments on paper first, then you can type them quickly on your laptop'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "Mai's mum doesn't allow her to wear {0} to school or colour her hair, even though Mai only wants to look different on {1}. Meanwhile, Kevin's parents limit his screen time because they might worry about his {2}, not realising he mainly uses devices for his {3}.", "blanks": [{"valid": ["tight jeans"], "label": "tight jeans"}, {"valid": ["special occasions"], "label": "special occasions"}, {"valid": ["eyesight"], "label": "eyesight"}, {"valid": ["homework"], "label": "homework"}]}]}]}, {"id": "u3", "label": "Unit 3", "topic": "Cities of the Future", "vocab": [{"word": "city dweller", "pos": "(n phr)", "ipa": "/ˈsɪt.i ˈdwel.ər/", "meaning": "cư dân thành phố", "colloc": "urban/city dwellers (cư dân đô thị)", "exEn": "<strong>City dwellers</strong> will stop using their private cars in urban areas.", "exVi": "Cư dân thành phố sẽ ngừng sử dụng ô tô cá nhân ở các khu vực đô thị."}, {"word": "infrastructure", "pos": "(n)", "ipa": "/ˈɪn.frəˌstrʌk.tʃər/", "meaning": "cơ sở hạ tầng", "colloc": "modern infrastructure (cơ sở hạ tầng hiện đại)", "exEn": "The modern <strong>infrastructure</strong> of the smart city looks beautiful.", "exVi": "Cơ sở hạ tầng hiện đại của thành phố thông minh trông thật đẹp."}, {"word": "carbon footprint", "pos": "(n phr)", "ipa": "/ˌkɑː.bən ˈfʊt.prɪnt/", "meaning": "dấu chân carbon (lượng khí thải carbon)", "colloc": "limit/reduce the carbon footprint (hạn chế lượng khí thải carbon)", "exEn": "Tall buildings can limit the <strong>carbon footprint</strong> of the built environment.", "exVi": "Các tòa nhà cao tầng có thể hạn chế lượng khí thải carbon của môi trường xây dựng."}, {"word": "privacy", "pos": "(n)", "ipa": "/ˈprɪv.ə.si/", "meaning": "sự riêng tư", "colloc": "right to privacy (quyền riêng tư) • private (adj)", "exEn": "My main worry is losing my right to <strong>privacy</strong> in public places.", "exVi": "Nỗi lo chính của tôi là mất quyền riêng tư ở những nơi công cộng."}, {"word": "sensor", "pos": "(n)", "ipa": "/ˈsen.sər/", "meaning": "cảm biến", "colloc": "smart sensors (cảm biến thông minh)", "exEn": "Cameras and smart <strong>sensors</strong> are installed to help the city operate efficiently.", "exVi": "Camera và cảm biến thông minh được lắp đặt để giúp thành phố vận hành hiệu quả."}, {"word": "sense of community", "pos": "(n phr)", "ipa": "/sens əv kəˈmjuː.nə.ti/", "meaning": "tinh thần cộng đồng, sự gắn kết cộng đồng", "colloc": "build/create a sense of community (xây dựng tinh thần cộng đồng)", "exEn": "Do you think there is a <strong>sense of community</strong> in your neighbourhood?", "exVi": "Bà có nghĩ rằng có tinh thần cộng đồng trong khu phố của bà không?"}], "audios": [{"id": "u3_1", "title": "Audio 1: Future Cities Exhibition", "transcript": ["<strong>Ms Smith:</strong> Good morning. Welcome to our exhibition: Future Cities. Here you can see models of our cities of the future. Please take a look around and feel free to ask me any questions.", "<strong>Nam:</strong> This model looks very interesting. Can you tell me more about it, Ms Smith?", "<strong>Ms Smith:</strong> Yes. This is a 'green city' designed to reduce its negative impact on the environment. As you can see, more than fifty per cent of it is made up of green areas.", "<strong>Nam:</strong> I don't see any private vehicles on the roads.", "<strong>Ms Smith:</strong> Most people will use public transport such as trams and electric buses. There will be fewer traffic jams and less pollution.", "<strong>Nam:</strong> So city dwellers will stop using their cars in urban areas.", "<strong>Ms Smith:</strong> That's the idea.", "<strong>Nam:</strong> I like it. It seems a good solution to many environmental problems.", "<strong>Mai:</strong> Let's look at the city over there. I can see robots and lots of cameras in the streets. What's special about this city?", "<strong>Ms Smith:</strong> It's called a 'smart city'. AI technologies, such as cameras and smart sensors, will be installed to help the city operate more efficiently.", "<strong>Mai:</strong> The modern infrastructure of the city looks beautiful. I'm really impressed with the high-rise buildings.", "<strong>Ms Smith:</strong> Tall buildings can actually limit the carbon footprint of the built environment and help solve housing problems in big cities.", "<strong>Mai:</strong> Mmm, I'm thinking of living in a smart city in the future."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the exhibition tour and decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Less than fifty per cent of the 'green city' is made up of green areas.", "ans": "F", "exp": "Sai: Hơn 50% ('more than fifty per cent of it is made up of green areas')."}, {"q": "2. In the green city, most people will travel by trams and electric buses.", "ans": "T", "exp": "Đúng: 'Most people will use public transport such as trams and electric buses.'"}, {"q": "3. AI technologies like cameras and smart sensors help the smart city run more efficiently.", "ans": "T", "exp": "Đúng: 'AI technologies, such as cameras and smart sensors, will be installed to help the city operate more efficiently.'"}, {"q": "4. Mai is not interested in living in a smart city in the future.", "ans": "F", "exp": "Sai: Mai đang cân nhắc sống ở đó ('I'm thinking of living in a smart city in the future')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the notes with NO MORE THAN TWO WORDS.", "text": "The green city has no private {0} on the roads, leading to fewer traffic jams and less {1}. In the smart city, Mai is impressed with the modern {2} and high-rise buildings, which can limit the carbon footprint and help solve {3} problems.", "blanks": [{"valid": ["vehicles"], "label": "vehicles"}, {"valid": ["pollution"], "label": "pollution"}, {"valid": ["infrastructure"], "label": "infrastructure"}, {"valid": ["housing"], "label": "housing"}]}]}, {"id": "u3_2", "title": "Audio 2: Disadvantages of Living in a Smart City", "transcript": ["<strong>Host:</strong> Good morning. Welcome to our weekly programme Urban Lifestyle. In today's programme, we'll be talking about the disadvantages of living in a smart city. Joining me now in the studio is Ms. Stevens, a city dweller who has been living in a smart city for a year now. Good morning, Ms. Stevens.", "<strong>Ms Stevens:</strong> Good morning.", "<strong>Host:</strong> I understand that you don't like living in the smart city. Why is that? What are you worried about most?", "<strong>Ms Stevens:</strong> Well, my main worry is losing my right to privacy in public places. You know, cameras and sensors are everywhere, and they collect information about me and my activities.", "<strong>Host:</strong> So it seems that someone is watching you all the time, right?", "<strong>Ms Stevens:</strong> Exactly. The government and some companies have so much personal information about city dwellers, but we don't know how they might use it.", "<strong>Host:</strong> Yes, it's a bit worrying, but this information probably enables smart cities to create useful programmes and improve people's lives. Smart technologies can also help with daily household chores. Are you not happy with that?", "<strong>Ms Stevens:</strong> No, I don't think so. It took me a long time to get familiar with all the smart devices at home. I don't really have any friends to ask for help in the neighbourhood.", "<strong>Host:</strong> This leads me to my next question. Do you think there is a sense of community in your neighbourhood?", "<strong>Ms Stevens:</strong> No, there isn't. I interact with very few people face to face because most of the activities can be done online.", "<strong>Host:</strong> Do you feel lonely sometimes?", "<strong>Ms Stevens:</strong> Yes, our smart devices are all connected, but it seems we're becoming lonelier than any previous generation.", "<strong>Host:</strong> That's very sad. Thank you for sharing your thoughts with us, Ms Stevens.", "<strong>Ms Stevens:</strong> You're welcome."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the interview with Ms Stevens and choose the correct answer.", "items": [{"q": "1. How long has Ms Stevens lived in a smart city?", "opts": ["A. For six months", "B. For a year", "C. For two years", "D. For five years"], "ans": 1, "exp": "Đáp án B: 'who has been living in a smart city for a year now'."}, {"q": "2. What is Ms Stevens's main worry about living in a smart city?", "opts": ["A. High cost of living", "B. Air pollution", "C. Losing her right to privacy in public places", "D. Traffic congestion"], "ans": 2, "exp": "Đáp án C: 'my main worry is losing my right to privacy in public places'."}, {"q": "3. Why is Ms Stevens NOT happy with smart devices at home?", "opts": ["A. They are too expensive.", "B. They break down easily.", "C. It took her a long time to get familiar with them and she has no friends to ask for help.", "D. They use too much electricity."], "ans": 2, "exp": "Đáp án C: 'It took me a long time to get familiar with all the smart devices at home. I don't really have any friends to ask for help...'"}, {"q": "4. Why does she interact with very few people face to face?", "opts": ["A. People are unfriendly.", "B. Most activities can be done online.", "C. Everyone works long hours.", "D. There are no parks."], "ans": 1, "exp": "Đáp án B: 'because most of the activities can be done online'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Ms Stevens worries that cameras and {0} collect personal information about city dwellers. Although smart technologies can help with daily household {1}, she feels there is no sense of {2} in her neighbourhood. Even though smart devices are connected, people are becoming {3} than any previous generation.", "blanks": [{"valid": ["sensors"], "label": "sensors"}, {"valid": ["chores"], "label": "chores"}, {"valid": ["community"], "label": "community"}, {"valid": ["lonelier"], "label": "lonelier"}]}]}]}, {"id": "u4", "label": "Unit 4", "topic": "ASEAN and Viet Nam", "vocab": [{"word": "qualified", "pos": "(adj)", "ipa": "/ˈkwɒl.ɪ.faɪd/", "meaning": "đủ tiêu chuẩn, đủ năng lực", "colloc": "be qualified for sth (đủ điều kiện cho...) • qualification (n): bằng cấp", "exEn": "To become an AYVP volunteer, you must be <strong>qualified</strong> for the programme.", "exVi": "Để trở thành tình nguyện viên AYVP, bạn phải đủ điều kiện tham gia chương trình."}, {"word": "propose", "pos": "(v)", "ipa": "/prəˈpəʊz/", "meaning": "đề xuất, kiến nghị", "colloc": "propose a community project (đề xuất dự án cộng đồng) • proposal (n)", "exEn": "You may need to <strong>propose</strong> a community project related to the theme.", "exVi": "Bạn có thể cần đề xuất một dự án cộng đồng liên quan đến chủ đề."}, {"word": "keen on", "pos": "(adj phr)", "ipa": "/kiːn ɒn/", "meaning": "hào hứng, thích thú với", "colloc": "be keen on doing sth (rất thích làm gì)", "exEn": "We want to make sure you are very <strong>keen on</strong> participating in the programme.", "exVi": "Chúng tôi muốn chắc chắn bạn rất hào hứng tham gia chương trình."}, {"word": "Youth Union", "pos": "(n phr)", "ipa": "/juːθ ˈjuː.njən/", "meaning": "Đoàn Thanh niên", "colloc": "members of the school's Youth Union (thành viên Đoàn trường)", "exEn": "I'm working with members of the school's <strong>Youth Union</strong> to prepare an event.", "exVi": "Mình đang làm việc với các thành viên Đoàn trường để chuẩn bị một sự kiện."}, {"word": "come up with", "pos": "(phr v)", "ipa": "/kʌm ʌp wɪð/", "meaning": "nảy ra, nghĩ ra (ý tưởng)", "colloc": "come up with ideas (nghĩ ra ý tưởng)", "exEn": "Why don't you ask students to <strong>come up with</strong> ideas for activities?", "exVi": "Sao cậu không nhờ học sinh nghĩ ra ý tưởng cho các hoạt động?"}, {"word": "contribute", "pos": "(v)", "ipa": "/kənˈtrɪb.juːt/", "meaning": "đóng góp", "colloc": "contribute to sth (đóng góp vào...) • contribution (n)", "exEn": "I hope many students will be interested in <strong>contributing</strong> to the event.", "exVi": "Mình hy vọng nhiều học sinh sẽ hứng thú đóng góp cho sự kiện."}], "audios": [{"id": "u4_1", "title": "Audio 1: Becoming an AYVP Volunteer (Mai & Ms Pang)", "transcript": ["<strong>Mai:</strong> Good afternoon. My name's Mai Nguyen. Are you Ms Pang? You replied to my email and invited me to visit your office.", "<strong>Ms Pang:</strong> Yes. I'm Ms Pang. It's nice to meet you, Mai. So how did you hear about us?", "<strong>Mai:</strong> My cousin was an AYVP volunteer. He often said taking part in the programme was an experience he would never forget.", "<strong>Ms Pang:</strong> Glad to hear that. The main goals of AYVP are promoting youth volunteering and helping the development of the ASEAN community.", "<strong>Mai:</strong> What can I do to prepare for the programme?", "<strong>Ms Pang:</strong> Well, to become an AYVP volunteer, you must be qualified for the programme, and this depends on the themes for the year.", "<strong>Mai:</strong> What are the areas covered by AYVP?", "<strong>Ms Pang:</strong> There are eight themes. I suggest checking our website to find out this year's themes.", "<strong>Mai:</strong> How are volunteers selected?", "<strong>Ms Pang:</strong> To be selected, you should be over 18. Then you may need to propose a community project related to the theme. And we'll probably interview you to make sure you speak English well and are very keen on participating in the programme.", "<strong>Mai:</strong> That doesn't sound too difficult. Thanks so much for meeting me.", "<strong>Ms Pang:</strong> You're welcome."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the conversation between Mai and Ms Pang. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Mai heard about AYVP from her cousin, who was a former volunteer.", "ans": "T", "exp": "Đúng: 'My cousin was an AYVP volunteer.'"}, {"q": "2. AYVP covers ten different themes.", "ans": "F", "exp": "Sai: Có 8 chủ đề ('There are eight themes.')."}, {"q": "3. Volunteers must be under 18 years old to be selected.", "ans": "F", "exp": "Sai: Phải trên 18 tuổi ('you should be over 18')."}, {"q": "4. Applicants will likely have an interview to check their English and enthusiasm.", "ans": "T", "exp": "Đúng: 'we'll probably interview you to make sure you speak English well and are very keen on participating'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the information with NO MORE THAN TWO WORDS.", "text": "The main goals of AYVP are promoting youth {0} and helping the development of the ASEAN community. To find out this year's themes, Ms Pang suggests checking their {1}. Candidates may need to propose a {2} project and speak {3} well.", "blanks": [{"valid": ["volunteering"], "label": "volunteering"}, {"valid": ["website"], "label": "website"}, {"valid": ["community"], "label": "community"}, {"valid": ["english"], "label": "English"}]}]}, {"id": "u4_2", "title": "Audio 2: ASEAN School Tour Programme (Lan & Phong)", "transcript": ["<strong>Lan:</strong> Hi Phong. Did you hear the news? A group of foreign students are coming to visit our school. I wonder if their visit is part of the ASEAN School Tour Programme that our teacher mentioned yesterday.", "<strong>Phong:</strong> Yes, it is. I'm working with other members of the school's Youth Union to prepare a special event to welcome them.", "<strong>Lan:</strong> When are they coming?", "<strong>Phong:</strong> On the 5th of May. They'll spend one day at our school during their five-day tour in Viet Nam. After that, they'll go to Indonesia.", "<strong>Lan:</strong> How many students are there in the group?", "<strong>Phong:</strong> As far as I know, there'll be about thirteen students from Korea and other ASEAN countries. This will definitely be a great opportunity for us to make friends with them, and learn about their culture.", "<strong>Lan:</strong> Exactly. It's also a great way for us to learn more about Korea, and ASEAN members.", "<strong>Phong:</strong> We also plan on having discussions about how young people in the region can help build an ASEAN community.", "<strong>Lan:</strong> I have a suggestion. Why don't you ask all the students from our school to come up with ideas for activities during the group's visit? This way, everyone will be keener to take part in the event.", "<strong>Phong:</strong> Sounds great, Lan. I'll post a call for ideas on our Youth Union webpage. I hope many students will be interested in contributing to the event.", "<strong>Lan:</strong> OK, I'll look out for the post. I already have some ideas for activities."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to Lan and Phong and choose the correct answer (A, B, C, or D).", "items": [{"q": "1. When will the foreign students visit Lan and Phong's school?", "opts": ["A. On 1st May", "B. On 5th May", "C. On 13th May", "D. On 15th May"], "ans": 1, "exp": "Đáp án B: 'On the 5th of May.'"}, {"q": "2. Which country will the group visit after Viet Nam?", "opts": ["A. Korea", "B. Thailand", "C. Indonesia", "D. Malaysia"], "ans": 2, "exp": "Đáp án C: 'After that, they'll go to Indonesia.'"}, {"q": "3. Approximately how many foreign students are in the group?", "opts": ["A. 5", "B. 10", "C. 13", "D. 30"], "ans": 2, "exp": "Đáp án C: 'there'll be about thirteen students from Korea and other ASEAN countries'."}, {"q": "4. Where will Phong post a call for activity ideas?", "opts": ["A. On the school noticeboard", "B. On the Youth Union webpage", "C. In the school newspaper", "D. Via email"], "ans": 1, "exp": "Đáp án B: 'I'll post a call for ideas on our Youth Union webpage.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "The foreign students will spend one day at the school during their {0} tour in Viet Nam. The visit is a great chance to make friends and learn about their {1}. They also plan to hold {2} about building an ASEAN community, and Lan already has some {3} for activities.", "blanks": [{"valid": ["five-day", "five day", "5-day"], "label": "five-day"}, {"valid": ["culture"], "label": "culture"}, {"valid": ["discussions"], "label": "discussions"}, {"valid": ["ideas"], "label": "ideas"}]}]}]}, {"id": "u5", "label": "Unit 5", "topic": "Global Warming", "vocab": [{"word": "atmosphere", "pos": "(n)", "ipa": "/ˈæt.mə.sfɪər/", "meaning": "bầu khí quyển", "colloc": "release gases into the atmosphere (thải khí vào bầu khí quyển)", "exEn": "Global warming is the increase in the earth's temperature due to gases in the <strong>atmosphere</strong>.", "exVi": "Sự nóng lên toàn cầu là sự gia tăng nhiệt độ Trái Đất do các loại khí trong bầu khí quyển."}, {"word": "fossil fuel", "pos": "(n phr)", "ipa": "/ˈfɒs.əl ˌfjʊəl/", "meaning": "nhiên liệu hóa thạch", "colloc": "the burning of fossil fuels (việc đốt nhiên liệu hóa thạch)", "exEn": "Burnt for energy, <strong>fossil fuels</strong> release large amounts of carbon dioxide.", "exVi": "Khi bị đốt để tạo năng lượng, nhiên liệu hóa thạch thải ra lượng lớn khí CO2."}, {"word": "heat-trapping pollutant", "pos": "(n phr)", "ipa": "/hiːt ˈtræp.ɪŋ pəˈluː.tənt/", "meaning": "chất gây ô nhiễm giữ nhiệt", "colloc": "greenhouse gases (khí nhà kính)", "exEn": "These <strong>heat-trapping pollutants</strong> are known as greenhouse gases.", "exVi": "Những chất gây ô nhiễm giữ nhiệt này được gọi là khí nhà kính."}, {"word": "soot", "pos": "(n)", "ipa": "/sʊt/", "meaning": "bồ hóng, muội than (black carbon)", "colloc": "the world's biggest source of soot (nguồn muội than lớn nhất thế giới)", "exEn": "Black carbon, also known as <strong>soot</strong>, consists of tiny pieces of black dust.", "exVi": "Carbon đen, còn gọi là bồ hóng, bao gồm những hạt bụi đen li ti."}, {"word": "crop waste", "pos": "(n phr)", "ipa": "/krɒp weɪst/", "meaning": "rác thải nông nghiệp (rơm rạ, tàn dư cây trồng)", "colloc": "burning of crop waste (đốt rơm rạ/phế phẩm cây trồng)", "exEn": "Burning <strong>crop waste</strong> is bad for the soil because it kills useful organisms.", "exVi": "Đốt phế phẩm cây trồng có hại cho đất vì nó giết chết các sinh vật có ích."}, {"word": "consequence", "pos": "(n)", "ipa": "/ˈkɒn.sɪ.kwəns/", "meaning": "hậu quả", "colloc": "causes and consequences (nguyên nhân và hậu quả) • serious consequences", "exEn": "Each year, the <strong>consequences</strong> of global warming become more serious.", "exVi": "Mỗi năm, hậu quả của sự nóng lên toàn cầu ngày càng trở nên nghiêm trọng hơn."}], "audios": [{"id": "u5_1", "title": "Audio 1: Causes & Consequences of Global Warming", "transcript": ["<strong>Mr Quang:</strong> Good morning, class. Today's lesson will start with Mai and Nam's talk about some of the causes and consequences of global warming. Would you like to go first, Mai?", "<strong>Mai:</strong> Yes, thank you. First, let me remind you what global warming refers to - it's the increase in the earth's temperature because of certain gases in the atmosphere.", "<strong>Nam:</strong> Exactly. These gases are mainly produced through human activities. For example, burnt for energy, fossil fuels release large amounts of carbon dioxide into the atmosphere.", "<strong>Mr Quang:</strong> But how do these gases make the earth warmer?", "<strong>Mai:</strong> Well, they act like the glass in a greenhouse. Trapping too much of the sun's heat, they stop it from escaping back into space. This makes the planet hotter and hotter.", "<strong>Nam:</strong> That's right. That's why these heat-trapping pollutants are known as greenhouse gases, and their impact is called the greenhouse effect.", "<strong>Mai:</strong> Global warming is also linked to rising sea levels. As temperatures rise, polar ice caps melt faster, adding more water to oceans. Higher sea levels can also lead to floods.", "<strong>Nam:</strong> Each year, the consequences of global warming become more serious, and its negative impact on the environment and people gets stronger.", "<strong>Mr Quang:</strong> Good job! Thank you for sharing the information."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to Mai and Nam's presentation and decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Greenhouse gases are mainly produced by natural disasters rather than human activities.", "ans": "F", "exp": "Sai: Chủ yếu do hoạt động của con người ('mainly produced through human activities')."}, {"q": "2. Greenhouse gases trap the sun's heat and prevent it from escaping into space.", "ans": "T", "exp": "Đúng: 'Trapping too much of the sun's heat, they stop it from escaping back into space.'"}, {"q": "3. Melting polar ice caps add more water to the oceans.", "ans": "T", "exp": "Đúng: 'polar ice caps melt faster, adding more water to oceans'."}, {"q": "4. The negative impact of global warming is getting weaker every year.", "ans": "F", "exp": "Sai: Ngày càng nghiêm trọng và mạnh hơn ('become more serious... gets stronger')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "When burnt for energy, {0} release large amounts of carbon dioxide into the {1}. These heat-trapping pollutants act like the {2} in a greenhouse. As global temperatures rise, higher sea levels can lead to {3}.", "blanks": [{"valid": ["fossil fuels"], "label": "fossil fuels"}, {"valid": ["atmosphere"], "label": "atmosphere"}, {"valid": ["glass"], "label": "glass"}, {"valid": ["floods"], "label": "floods"}]}]}, {"id": "u5_2", "title": "Audio 2: Black Carbon and Global Warming", "transcript": ["<strong>Speaker:</strong> Hi everyone. Thanks for offering me the opportunity to talk about black carbon.", "Black carbon, also known as soot, consists of tiny pieces of black dust. It mainly comes from forest fires and the burning of fossil fuels and crop waste. We now know that it plays a much bigger role in global warming than previously thought. Let me first talk more about the burning of crop waste. Do you know why farmers do that? Well, they believe that burning is the best way to clear land and prepare it for new crops. However, these huge fires are the world's biggest source of soot. In addition, burning crop waste is bad for the soil because it kills the useful organisms living in it. But how long does black carbon stay in the atmosphere? Actually, it only lasts for a few days or weeks after it is released. However, its effect on the earth's temperature is more powerful than that of carbon dioxide. Black carbon traps more sunlight and sends it back into the air as heat. In addition, when black carbon falls onto ice or snow, it warms the surface and increases the speed of melting.", "So what do you think we should do to..."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the talk about black carbon and choose the best answer.", "items": [{"q": "1. What is another name for black carbon?", "opts": ["A. Greenhouse gas", "B. Soot", "C. Carbon dioxide", "D. Crop waste"], "ans": 1, "exp": "Đáp án B: 'Black carbon, also known as soot, consists of tiny pieces of black dust.'"}, {"q": "2. Why do farmers burn crop waste?", "opts": ["A. To produce electricity", "B. To kill insects in the air", "C. To clear land and prepare it for new crops", "D. To warm the soil in winter"], "ans": 2, "exp": "Đáp án C: 'they believe that burning is the best way to clear land and prepare it for new crops'."}, {"q": "3. How long does black carbon stay in the atmosphere?", "opts": ["A. Only a few hours", "B. A few days or weeks", "C. Several months", "D. Hundreds of years"], "ans": 1, "exp": "Đáp án B: 'it only lasts for a few days or weeks after it is released'."}, {"q": "4. What happens when black carbon falls onto ice or snow?", "opts": ["A. It freezes immediately.", "B. It cools the surface down.", "C. It warms the surface and speeds up melting.", "D. It turns into carbon dioxide."], "ans": 2, "exp": "Đáp án C: 'it warms the surface and increases the speed of melting'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "Black carbon mainly comes from {0} fires and the burning of fossil fuels and crop waste. Burning crop waste harms the {1} by killing useful {2}. Although it doesn't stay long in the air, black carbon traps more {3} and has a more powerful warming effect than carbon dioxide.", "blanks": [{"valid": ["forest"], "label": "forest"}, {"valid": ["soil"], "label": "soil"}, {"valid": ["organisms"], "label": "organisms"}, {"valid": ["sunlight"], "label": "sunlight"}]}]}]}];
+
+  let currentUnitIdx = 0;
+  let currentSubTab = "vocab";
+  let progress = JSON.parse(localStorage.getItem("e11_listening_progress") || "{}");
+
+  // Smart audio path auto-detection state
+  let audioCandidates = [];
+  let candidateIdx = 0;
+
+  document.getElementById("studentName").value = localStorage.getItem("e11_st_name") || "";
+  document.getElementById("studentClass").value = localStorage.getItem("e11_st_class") || "";
+
+  function saveProfile() {
+    localStorage.setItem("e11_st_name", document.getElementById("studentName").value);
+    localStorage.setItem("e11_st_class", document.getElementById("studentClass").value);
+  }
+
+  function updateProgressUI() {
+    const doneCount = Object.keys(progress).length;
+    document.getElementById("progressPill").textContent = `Đã làm: ${doneCount} / 10 bài`;
+  }
+
+  function renderUnitNav() {
+    document.getElementById("unitNav").innerHTML = UNITS.map((u, idx) => `
+      <button class="unit-tab ${idx === currentUnitIdx ? 'active' : ''}" onclick="selectUnit(${idx})">
+        ${u.label}: ${u.topic}
+      </button>
+    `).join("");
+  }
+
+  function renderSubNav() {
+    const u = UNITS[currentUnitIdx];
+    const a0Done = progress[u.audios[0].id] ? `<span class="done-badge">✓ ${progress[u.audios[0].id]}</span>` : "";
+    const a1Done = progress[u.audios[1].id] ? `<span class="done-badge">✓ ${progress[u.audios[1].id]}</span>` : "";
+    document.getElementById("subNav").innerHTML = `
+      <button class="sub-tab ${currentSubTab === 'vocab' ? 'active' : ''}" onclick="selectSubTab('vocab')">🗂 Từ vựng & IPA (${u.vocab.length})</button>
+      <button class="sub-tab ${currentSubTab === 'a0' ? 'active' : ''}" onclick="selectSubTab('a0')">🎧 Audio 1 ${a0Done}</button>
+      <button class="sub-tab ${currentSubTab === 'a1' ? 'active' : ''}" onclick="selectSubTab('a1')">🎧 Audio 2 ${a1Done}</button>
+    `;
+  }
+
+  function selectUnit(idx) {
+    currentUnitIdx = idx;
+    currentSubTab = "vocab";
+    renderAll();
+  }
+
+  function selectSubTab(tab) {
+    currentSubTab = tab;
+    renderAll();
+  }
+
+  function renderAll() {
+    const u = UNITS[currentUnitIdx];
+    document.getElementById("unitTitle").textContent = `${u.label}: ${u.topic}`;
+    renderUnitNav();
+    renderSubNav();
+    updateProgressUI();
+
+    if (currentSubTab === "vocab") {
+      renderVocab(u.vocab);
+    } else {
+      const aIdx = currentSubTab === "a0" ? 0 : 1;
+      renderAudioSection(u.audios[aIdx]);
+    }
+  }
+
+  // --- VOCABULARY ---
+  function renderVocab(vocabList) {
+    document.getElementById("contentArea").innerHTML = `
+      <div class="vocab-grid">
+        ${vocabList.map(v => `
+          <div class="v-card">
+            <div class="v-top">
+              <div>
+                <div class="v-word">${v.word} <span class="v-pos">${v.pos}</span></div>
+                <div class="v-ipa">${v.ipa}</div>
+              </div>
+              <button class="v-speak" title="Nghe phát âm" onclick="speakWord('${v.word.replace(/'/g, "\'")}')">🔊</button>
+            </div>
+            <div class="v-meaning">${v.meaning}</div>
+            <div class="v-colloc"><strong>Collocations:</strong> ${v.colloc}</div>
+            <div class="v-ex">
+              <div>${v.exEn}</div>
+              <div class="v-ex-vi">${v.exVi}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function speakWord(word) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  // --- SMART AUDIO LOADER ---
+  function initSmartAudio(audioId) {
+    audioCandidates = [
+      `audio/${audioId}.mp3`,
+      `Audio/${audioId}.mp3`,
+      `${audioId}.mp3`,
+      `audio/${audioId}.m4a`,
+      `Audio/${audioId}.m4a`,
+      `${audioId}.m4a`,
+      `audio/${audioId}.MP3`,
+      `Audio/${audioId}.MP3`,
+      `${audioId}.MP3`,
+      `audio/${audioId}.mp3.mp3`,
+      `Audio/${audioId}.mp3.mp3`,
+      `${audioId}.mp3.mp3`
+    ];
+    candidateIdx = 0;
+    const player = document.getElementById("mainAudio");
+    const okEl = document.getElementById("audioOk");
+    const errEl = document.getElementById("audioErr");
+
+    if (!player) return;
+
+    player.onloadedmetadata = () => {
+      errEl.style.display = "none";
+      okEl.style.display = "block";
+      const loadedSrc = player.dataset.manualName || audioCandidates[candidateIdx];
+      okEl.textContent = `✅ Đã nhận diện file âm thanh: ${loadedSrc}`;
+    };
+
+    player.onerror = () => {
+      candidateIdx++;
+      if (candidateIdx < audioCandidates.length) {
+        player.src = audioCandidates[candidateIdx];
+        player.load();
+      } else {
+        okEl.style.display = "none";
+        errEl.style.display = "block";
+      }
+    };
+
+    player.src = audioCandidates[0];
+    player.load();
+  }
+
+  function loadManualAudio(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const player = document.getElementById("mainAudio");
+    if (!player) return;
+    player.dataset.manualName = file.name;
+    player.src = URL.createObjectURL(file);
+    player.load();
+    player.play().catch(() => {});
+  }
+
+  // --- AUDIO SECTION ---
+  function renderAudioSection(audioObj) {
+    const tasksHtml = audioObj.tasks.map((task, tIdx) => {
+      if (task.type === "tf") {
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            ${task.items.map((item, i) => `
+              <div class="q-item" id="box_t${tIdx}_q${i}">
+                <div class="q-text">${item.q}</div>
+                <div class="tf-row">
+                  <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="T" /> True (T)</label>
+                  <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="F" /> False (F)</label>
+                </div>
+                <div class="feedback" id="fb_t${tIdx}_q${i}">${item.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (task.type === "mc") {
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            ${task.items.map((item, i) => `
+              <div class="q-item" id="box_t${tIdx}_q${i}">
+                <div class="q-text">${item.q}</div>
+                <div class="mc-col">
+                  ${item.opts.map((opt, oIdx) => `
+                    <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="${oIdx}" /> ${opt}</label>
+                  `).join("")}
+                </div>
+                <div class="feedback" id="fb_t${tIdx}_q${i}">${item.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (task.type === "gap") {
+        let formatted = task.text;
+        task.blanks.forEach((b, bIdx) => {
+          formatted = formatted.replace(`{${bIdx}}`, `<strong>(${bIdx + 1})</strong> <input type="text" class="gap-input" id="gap_t${tIdx}_b${bIdx}" placeholder="1-2 từ" /><span class="inline-ans" id="ans_t${tIdx}_b${bIdx}"></span>`);
+        });
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            <div class="gap-box">${formatted}</div>
+          </div>
+        `;
+      }
+      return "";
+    }).join("");
+
+    document.getElementById("contentArea").innerHTML = `
+      <div class="sticky-player">
+        <div class="player-top">
+          <div class="player-title">🎧 ${audioObj.title}</div>
+          <div class="player-controls">
+            <button class="btn btn-outline" onclick="seekAudio(-5)">⏪ -5s</button>
+            <button class="btn btn-outline" onclick="seekAudio(5)">⏩ +5s</button>
+            <select class="speed-sel" id="audioSpeed" onchange="changeSpeed(this.value)">
+              <option value="0.75">0.75x (Chậm)</option>
+              <option value="1" selected>1.0x (Chuẩn)</option>
+              <option value="1.25">1.25x (Nhanh)</option>
+            </select>
+            <button class="btn btn-primary" onclick="toggleTranscript()">📄 Hiện/Ẩn Transcript</button>
+          </div>
+        </div>
+        <audio id="mainAudio" controls preload="metadata"></audio>
+        <div class="audio-ok" id="audioOk"></div>
+        <div class="audio-err" id="audioErr">
+          ⚠️ Không tự động tìm thấy file <strong>${audioObj.id}.mp3</strong> (đã thử tìm trong <code>audio/</code>, <code>Audio/</code> và cùng thư mục với <code>index.html</code>).
+          <div class="manual-pick-row">
+            <span>Thử chọn file nhạc trực tiếp từ máy để nghe kiểm tra:</span>
+            <input type="file" accept="audio/*" onchange="loadManualAudio(this)" />
+          </div>
+        </div>
+        <div class="transcript-box" id="transcriptBox">
+          ${audioObj.transcript.map(line => `<p>${line}</p>`).join("")}
+        </div>
+      </div>
+
+      ${tasksHtml}
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="gradeAudio('${audioObj.id}')">✅ Nộp bài & Xem điểm</button>
+        <button class="btn btn-outline" onclick="renderAll()">🔄 Làm lại bài này</button>
+      </div>
+
+      <div class="result-banner" id="audioResult">
+        <div id="resTitle" style="font-size:0.95rem; opacity:0.9;">KẾT QUẢ BÀI NGHE</div>
+        <div class="res-score" id="resScore">0 / 0</div>
+        <div id="resDetail" style="font-size:0.9rem; color:#cbd5e1;"></div>
+      </div>
+    `;
+
+    initSmartAudio(audioObj.id);
+  }
+
+  function seekAudio(sec) {
+    const a = document.getElementById("mainAudio");
+    if (a) a.currentTime = Math.max(0, a.currentTime + sec);
+  }
+
+  function changeSpeed(val) {
+    const a = document.getElementById("mainAudio");
+    if (a) a.playbackRate = parseFloat(val);
+  }
+
+  function toggleTranscript() {
+    const box = document.getElementById("transcriptBox");
+    if (box) box.classList.toggle("show");
+  }
+
+  function normalize(s) {
+    return s.trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function gradeAudio(audioId) {
+    const u = UNITS[currentUnitIdx];
+    const audioObj = u.audios.find(a => a.id === audioId);
+    let total = 0;
+    let correct = 0;
+
+    audioObj.tasks.forEach((task, tIdx) => {
+      if (task.type === "tf" || task.type === "mc") {
+        task.items.forEach((item, i) => {
+          total++;
+          const box = document.getElementById(`box_t${tIdx}_q${i}`);
+          const fb = document.getElementById(`fb_t${tIdx}_q${i}`);
+          const sel = document.querySelector(`input[name="t${tIdx}_q${i}"]:checked`);
+          box.classList.remove("correct", "incorrect");
+          fb.classList.remove("ok", "bad");
+          fb.classList.add("show");
+
+          const isRight = sel && (task.type === "tf" ? sel.value === item.ans : parseInt(sel.value, 10) === item.ans);
+          if (isRight) {
+            correct++;
+            box.classList.add("correct");
+            fb.classList.add("ok");
+          } else {
+            box.classList.add("incorrect");
+            fb.classList.add("bad");
+          }
+        });
+      } else if (task.type === "gap") {
+        task.blanks.forEach((b, bIdx) => {
+          total++;
+          const inp = document.getElementById(`gap_t${tIdx}_b${bIdx}`);
+          const ansEl = document.getElementById(`ans_t${tIdx}_b${bIdx}`);
+          const val = normalize(inp.value);
+          inp.classList.remove("correct", "incorrect");
+          if (b.valid.includes(val)) {
+            correct++;
+            inp.classList.add("correct");
+            ansEl.textContent = "✓";
+            ansEl.style.color = "#16a34a";
+          } else {
+            inp.classList.add("incorrect");
+            ansEl.textContent = `(${b.label})`;
+            ansEl.style.color = "#dc2626";
+          }
+        });
+      }
+    });
+
+    const score10 = ((correct / total) * 10).toFixed(1);
+    progress[audioId] = `${score10}/10`;
+    localStorage.setItem("e11_listening_progress", JSON.stringify(progress));
+    renderSubNav();
+    updateProgressUI();
+
+    const name = document.getElementById("studentName").value.trim();
+    const cls = document.getElementById("studentClass").value.trim();
+    document.getElementById("resTitle").textContent = name ? `KẾT QUẢ CỦA: ${name.toUpperCase()} ${cls ? '(' + cls + ')' : ''}` : "KẾT QUẢ BÀI NGHE";
+    document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+    document.getElementById("resDetail").textContent = `Bạn trả lời đúng ${correct} / ${total} câu hỏi. Kết quả đã được lưu tự động!`;
+    const banner = document.getElementById("audioResult");
+    banner.classList.add("show");
+    banner.scrollIntoView({ behavior: "smooth" });
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
